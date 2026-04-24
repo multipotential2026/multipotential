@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MULTIPOTENTIAL.</title>
+<meta name="description" content="multipotential (noun): a person of many talents and pursuits. Success comes from breadth, not specialization.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #1E2A9E;
+  --blue-light: #E8EAF6;
+  --blue-dark: #0F1760;
+  --black: #0a0a0a;
+  --white: #FAFAFA;
+  --gray: #6B6B6B;
+  --gray-light: #E0E0E0;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', 'Helvetica Neue', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--white);
+  color: var(--black);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Language toggle */
+.lang-toggle {
+  position: fixed;
+  top: 32px;
+  right: 32px;
+  z-index: 100;
+  display: flex;
+  gap: 4px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--gray-light);
+  border-radius: 24px;
+  padding: 4px;
+}
+
+.lang-btn {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--gray);
+  transition: all 0.3s ease;
+}
+
+.lang-btn.active {
+  background: var(--blue);
+  color: white;
+}
+
+/* Hide/show language content */
+[data-lang-nl] { display: none; }
+[data-lang-en] { display: block; }
+body.lang-nl [data-lang-nl] { display: block; }
+body.lang-nl [data-lang-en] { display: none; }
+
+/* Navigation dots */
+.nav-dots {
+  position: fixed;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gray);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.nav-dot.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  transform: scale(1.3);
+}
+
+/* Sections */
+section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 10%;
+  position: relative;
+}
+
+/* Hero */
+.hero {
+  flex-direction: column;
+  text-align: center;
+  padding-top: 120px;
+}
+
+.hero-logo {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  letter-spacing: -2px;
+  color: var(--blue);
+  margin-bottom: 60px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+.hero-logo .dot {
+  color: var(--blue-dark);
+}
+
+.hero-definition {
+  max-width: 700px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.3s forwards;
+}
+
+.hero-definition .word {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  color: var(--blue);
+  display: inline;
+}
+
+.hero-definition .pos {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: var(--gray);
+}
+
+.hero-definition .def {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: var(--black);
+  line-height: 1.6;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.8s forwards;
+}
+
+.hero-scroll span {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: var(--gray-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: 0;
+  width: 1px;
+  height: 40px;
+  background: var(--blue);
+  animation: scrollDown 1.8s ease infinite;
+}
+
+@keyframes scrollDown {
+  0% { top: -40px; }
+  100% { top: 40px; }
+}
+
+/* Philosophy */
+.philosophy {
+  background: var(--blue);
+  color: white;
+  flex-direction: column;
+  text-align: left;
+  padding: 120px 15%;
+}
+
+.philosophy-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-bottom: 60px;
+}
+
+.philosophy-text {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  line-height: 1.6;
+  max-width: 800px;
+  font-weight: 400;
+}
+
+.philosophy-text em {
+  font-style: italic;
+  color: rgba(255,255,255,0.6);
+}
+
+.philosophy-text strong {
+  font-weight: 700;
+  color: white;
+}
+
+.philosophy-quote {
+  margin-top: 80px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  font-family: var(--sans);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.5);
+  max-width: 500px;
+}
+
+/* Ventures */
+.ventures {
+  flex-direction: column;
+  padding: 120px 10%;
+  min-height: auto;
+}
+
+.ventures-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 600;
+  color: var(--black);
+  line-height: 1.3;
+}
+
+.ventures-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.venture-card {
+  padding: 40px;
+  border: 1px solid var(--gray-light);
+  border-radius: 2px;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.venture-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.venture-card:hover::before {
+  transform: scaleX(1);
+}
+
+.venture-card:hover {
+  border-color: var(--blue);
+}
+
+.venture-number {
+  font-family: var(--serif);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--blue-light);
+  margin-bottom: 20px;
+  line-height: 1;
+}
+
+.venture-name {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: var(--black);
+}
+
+.venture-type {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+
+.venture-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--gray);
+}
+
+/* Founder */
+.founder {
+  background: var(--blue-light);
+  flex-direction: column;
+  text-align: left;
+  padding: 120px 15%;
+}
+
+.founder-content {
+  max-width: 700px;
+}
+
+.founder-name {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.founder-role {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 40px;
+}
+
+.founder-text {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.8;
+  color: var(--black);
+}
+
+.founder-text + .founder-text {
+  margin-top: 24px;
+}
+
+/* Contact */
+.contact {
+  flex-direction: column;
+  text-align: center;
+  padding: 120px 10%;
+}
+
+.contact-form {
+  max-width: 500px;
+  width: 100%;
+  margin: 50px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.form-group label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  font-family: var(--sans);
+  font-size: 15px;
+  padding: 14px 0;
+  border: none;
+  border-bottom: 1.5px solid var(--gray-light);
+  background: transparent;
+  color: var(--black);
+  outline: none;
+  transition: border-color 0.3s ease;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--blue);
+}
+
+.form-group textarea {
+  min-height: 120px;
+}
+
+.submit-btn {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 18px 48px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+  align-self: flex-start;
+}
+
+.submit-btn:hover {
+  background: var(--blue-dark);
+}
+
+.contact-alt {
+  margin-top: 60px;
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 2;
+}
+
+.contact-alt a {
+  color: var(--blue);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.contact-alt a:hover {
+  border-bottom-color: var(--blue);
+}
+
+/* Footer */
+footer {
+  padding: 40px 10%;
+  text-align: center;
+  font-size: 10px;
+  color: var(--gray);
+  letter-spacing: 0.5px;
+  line-height: 2;
+  border-top: 1px solid var(--gray-light);
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  section { padding: 80px 8%; }
+  .philosophy { padding: 80px 8%; }
+  .founder { padding: 80px 8%; }
+  .nav-dots { display: none; }
+  .lang-toggle { top: 16px; right: 16px; }
+  .ventures-grid { grid-template-columns: 1fr; gap: 24px; }
+  .venture-card { padding: 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Language Toggle -->
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+  <button class="lang-btn" onclick="setLang('nl')" id="btn-nl">NL</button>
+</div>
+
+<!-- Navigation Dots -->
+<nav class="nav-dots">
+  <button class="nav-dot active" onclick="scrollTo_('#hero')"></button>
+  <button class="nav-dot" onclick="scrollTo_('#philosophy')"></button>
+  <button class="nav-dot" onclick="scrollTo_('#ventures')"></button>
+  <button class="nav-dot" onclick="scrollTo_('#founder')"></button>
+  <button class="nav-dot" onclick="scrollTo_('#contact')"></button>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="hero">
+  <div class="hero-logo">MULTIPOTENTIAL<span class="dot">.</span></div>
+  <div class="hero-definition">
+    <span data-lang-en>
+      <span class="word">multipotential</span>
+      <span class="pos">(noun):</span>
+      <span class="def">a person of many talents and pursuits.</span>
+    </span>
+    <span data-lang-nl>
+      <span class="word">multipotential</span>
+      <span class="pos">(noun):</span>
+      <span class="def">een persoon met vele talenten en ambities.</span>
+    </span>
+  </div>
+  <div class="hero-scroll">
+    <span data-lang-en>Discover</span>
+    <span data-lang-nl>Ontdek</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ==================== PHILOSOPHY ==================== -->
+<section class="philosophy" id="philosophy">
+  <div data-lang-en>
+    <div class="philosophy-label reveal">The philosophy</div>
+    <div class="philosophy-text reveal">
+      The world tells you to <em>specialize</em>. Pick one thing. Master it. Stay in your lane.<br><br>
+      We disagree.<br><br>
+      <strong>The most interesting people, the most resilient businesses, the most meaningful lives</strong> — they are built across categories, not within them.<br><br>
+      Success doesn't come from narrowing down. It comes from <strong>connecting dots that others don't even see</strong>.<br><br>
+      That is what it means to be multipotential. And <strong>everyone is</strong>.
+    </div>
+    <div class="philosophy-quote reveal">
+      You were given one life. Not one role.
+    </div>
+  </div>
+  <div data-lang-nl>
+    <div class="philosophy-label reveal">De filosofie</div>
+    <div class="philosophy-text reveal">
+      De wereld zegt: <em>specialiseer je</em>. Kies één ding. Word er de beste in. Blijf in je rijbaan.<br><br>
+      Wij denken anders.<br><br>
+      <strong>De meest interessante mensen, de meest veerkrachtige bedrijven, de meest betekenisvolle levens</strong> — ze worden gebouwd over categorieën heen, niet erbinnen.<br><br>
+      Succes komt niet van versmallen. Het komt van <strong>verbindingen leggen die anderen niet eens zien</strong>.<br><br>
+      Dat is wat het betekent om multipotential te zijn. En <strong>iedereen is het</strong>.
+    </div>
+    <div class="philosophy-quote reveal">
+      Je kreeg één leven. Niet één rol.
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VENTURES ==================== -->
+<section class="ventures" id="ventures">
+  <div class="ventures-header">
+    <div class="section-label reveal" data-lang-en>Proof in practice</div>
+    <div class="section-label reveal" data-lang-nl>Bewijs in de praktijk</div>
+    <div class="section-title reveal" data-lang-en>One philosophy.<br>Many ventures.</div>
+    <div class="section-title reveal" data-lang-nl>Eén filosofie.<br>Meerdere ventures.</div>
+  </div>
+  <div class="ventures-grid">
+
+    <div class="venture-card reveal">
+      <div class="venture-number">01</div>
+      <div class="venture-name">Senvira</div>
+      <div class="venture-type" data-lang-en>Recycling · Waste Management · International Business</div>
+      <div class="venture-type" data-lang-nl>Recycling · Afvalbeheer · Internationale Handel</div>
+      <div class="venture-desc" data-lang-en>
+        International recycling and waste management across Belgium, the Netherlands, Germany, Portugal, Turkey, Spain, Lithuania, and Pakistan. Turning industrial and post-consumer waste into raw materials with purpose.
+      </div>
+      <div class="venture-desc" data-lang-nl>
+        Internationale recycling en afvalbeheer in België, Nederland, Duitsland, Portugal, Turkije, Spanje, Litouwen en Pakistan. Industrieel en post-consumer afval omzetten in grondstoffen met een doel.
+      </div>
+    </div>
+
+    <div class="venture-card reveal">
+      <div class="venture-number">02</div>
+      <div class="venture-name">Gebroeders Ak</div>
+      <div class="venture-type" data-lang-en>Food & Franchise</div>
+      <div class="venture-type" data-lang-nl>Food & Franchise</div>
+      <div class="venture-desc" data-lang-en>
+        Domino's Pizza franchise operations in Antwerp. Proof that operational excellence and entrepreneurial ambition go hand in hand.
+      </div>
+      <div class="venture-desc" data-lang-nl>
+        Domino's Pizza franchise in Antwerpen. Het bewijs dat operationele excellentie en ondernemende ambitie hand in hand gaan.
+      </div>
+    </div>
+
+    <div class="venture-card reveal">
+      <div class="venture-number">03</div>
+      <div class="venture-name" data-lang-en>What's next</div>
+      <div class="venture-name" data-lang-nl>Wat volgt</div>
+      <div class="venture-type" data-lang-en>Coming soon</div>
+      <div class="venture-type" data-lang-nl>Binnenkort</div>
+      <div class="venture-desc" data-lang-en>
+        A multipotential never stops building. New ventures are always in motion — across industries, across borders, across expectations.
+      </div>
+      <div class="venture-desc" data-lang-nl>
+        Een multipotential stopt nooit met bouwen. Nieuwe ventures zijn altijd in beweging — over industrieën, over grenzen, over verwachtingen heen.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== FOUNDER ==================== -->
+<section class="founder" id="founder">
+  <div class="founder-content">
+    <div class="section-label reveal" data-lang-en>Behind the dot</div>
+    <div class="section-label reveal" data-lang-nl>Achter de punt</div>
+    <div class="founder-name reveal">Halit Ak</div>
+    <div class="founder-role reveal">Managing Director · MULTIPOTENTIAL. CommV</div>
+
+    <p class="founder-text reveal" data-lang-en>
+      Entrepreneur, operator, connector. Based in Antwerp, active across Europe. Fluent in five languages, at home in many industries — from metal recycling to food franchising, from B2B strategy to investment.
+    </p>
+    <p class="founder-text reveal" data-lang-en>
+      MULTIPOTENTIAL. was born from a simple belief: the best things happen when you refuse to be defined by a single discipline. Not scattered — <em>connected</em>. Every venture informs the next. Every skill transfers. Every experience compounds.
+    </p>
+    <p class="founder-text reveal" data-lang-en>
+      This is not a portfolio. It's a philosophy in action.
+    </p>
+
+    <p class="founder-text reveal" data-lang-nl>
+      Ondernemer, operator, verbinder. Gevestigd in Antwerpen, actief door heel Europa. Vloeiend in vijf talen, thuis in meerdere industrieën — van metaalrecycling tot food franchising, van B2B-strategie tot investeringen.
+    </p>
+    <p class="founder-text reveal" data-lang-nl>
+      MULTIPOTENTIAL. is geboren uit een simpele overtuiging: de beste dingen gebeuren als je weigert je te laten definiëren door één discipline. Niet versnipperd — <em>verbonden</em>. Elke venture voedt de volgende. Elke vaardigheid draagt over. Elke ervaring versterkt.
+    </p>
+    <p class="founder-text reveal" data-lang-nl>
+      Dit is geen portfolio. Dit is een filosofie in actie.
+    </p>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="contact" id="contact">
+  <div class="section-label reveal" data-lang-en>Get in touch</div>
+  <div class="section-label reveal" data-lang-nl>Neem contact op</div>
+  <div class="section-title reveal" data-lang-en>Let's build<br>something together.</div>
+  <div class="section-title reveal" data-lang-nl>Laten we samen<br>iets bouwen.</div>
+
+  <div class="contact-form reveal">
+    <div class="form-group">
+      <label data-lang-en>Name</label>
+      <label data-lang-nl>Naam</label>
+      <input type="text" id="form-name" autocomplete="name">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="form-email" autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label data-lang-en>Message</label>
+      <label data-lang-nl>Bericht</label>
+      <textarea id="form-message"></textarea>
+    </div>
+    <button class="submit-btn" onclick="handleSubmit()" data-lang-en>Send</button>
+    <button class="submit-btn" onclick="handleSubmit()" data-lang-nl>Verstuur</button>
+  </div>
+
+  <div class="contact-alt reveal">
+    <span data-lang-en>Or reach out directly:</span>
+    <span data-lang-nl>Of neem direct contact op:</span><br>
+    <a href="mailto:info@multipotential.eu">info@multipotential.eu</a><br>
+    <a href="tel:+32489422727">+32 489 42 27 27</a><br>
+    <a href="https://linkedin.com/in/halitak" target="_blank">LinkedIn</a>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <span data-lang-en>MULTIPOTENTIAL. CommV &middot; Klein Hagelkruis 4C, 2180 Ekeren &middot; Ondernemingsnummer BE 1035.414.028</span>
+  <span data-lang-nl>MULTIPOTENTIAL. CommV &middot; Klein Hagelkruis 4C, 2180 Ekeren &middot; Ondernemingsnummer BE 1035.414.028</span>
+  <br>
+  <span data-lang-en>&copy; 2026 MULTIPOTENTIAL. All rights reserved.</span>
+  <span data-lang-nl>&copy; 2026 MULTIPOTENTIAL. Alle rechten voorbehouden.</span>
+</footer>
+
+<script>
+function setLang(lang) {
+  document.body.classList.toggle('lang-nl', lang === 'nl');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-nl').classList.toggle('active', lang === 'nl');
+}
+
+function scrollTo_(selector) {
+  document.querySelector(selector).scrollIntoView({ behavior: 'smooth' });
+}
+
+function handleSubmit() {
+  var name = document.getElementById('form-name').value;
+  var email = document.getElementById('form-email').value;
+  var message = document.getElementById('form-message').value;
+
+  if (!name || !email || !message) {
+    var isNL = document.body.classList.contains('lang-nl');
+    alert(isNL ? 'Vul alle velden in.' : 'Please fill in all fields.');
+    return;
+  }
+
+  var subject = encodeURIComponent('Contact via multipotential.eu — ' + name);
+  var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+  window.location.href = 'mailto:info@multipotential.eu?subject=' + subject + '&body=' + body;
+}
+
+// Scroll reveal
+var reveals = document.querySelectorAll('.reveal');
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+reveals.forEach(function(el) { observer.observe(el); });
+
+// Navigation dots
+var sections = document.querySelectorAll('section');
+var dots = document.querySelectorAll('.nav-dot');
+
+var sectionObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      var index = Array.from(sections).indexOf(entry.target);
+      dots.forEach(function(d, i) {
+        d.classList.toggle('active', i === index);
+      });
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(function(s) { sectionObserver.observe(s); });
+</script>
+
+</body>
+</html>
